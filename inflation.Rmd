@@ -1,8 +1,8 @@
 ---
 title: "Inflation Data"
-author: "Aaron Peikert"
+author: "Heike Ziegler"
 date: "`r Sys.Date()`"
-output: pdf_document
+output: html_document
 repro:
   packages:
     - here
@@ -25,7 +25,7 @@ The **dataset** we use stems from the [Bank of England Research datasets](https:
 
 I quote:
 
-> This dataset contains the individual responses to our Inflation Attitudes Survey, a quarterly survey of people’s feelings about inflation and other economic variables like the interest rate. 
+> This dataset contains the individual responses to our Inflation Attitudes Survey, a quarterly survey of **people’s feelings** about *inflation* and other economic variables like the interest rate. 
 
 ```{r load-inflation}
 # code chunks can come from other scripts, this one is loaded from:
@@ -50,7 +50,12 @@ inflation %>%
   ungroup() %>% 
   ggplot() +
   geom_line(aes(date, value, color = name)) +
+  theme(legend.position = c(.1, .9)) +
   NULL
+```
+
+```{r}
+
 ```
 
 A code chunk is for longer code/output:
@@ -62,3 +67,12 @@ with(mtcars, plot(hp, mpg))
 Inline code is for single numbers/short text:
 
 We have `32` cars.
++++
+
+
+
+
+
+
+
+
